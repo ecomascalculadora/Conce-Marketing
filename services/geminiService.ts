@@ -15,24 +15,27 @@ export const generateSlideInsights = async (slide: SlideData): Promise<string> =
   if (!ai) return "Error: API Key faltante. Por favor configure su API Key.";
 
   const prompt = `
-    Contexto: Propuesta de "Plan Inicial de Construcción de Marca" para la Dra. Carla Villouta (Rubro Médico/Salud).
+    Contexto: Presentación del "Plan Inicial de Construcción de Marca" para la Dra. Carla Villouta (Rubro Médico/Salud).
     Diapositiva Actual: ${slide.title}
     Subtítulo: ${slide.subtitle || ''}
-    Puntos Clave: ${slide.content.join(', ')}
-    Contexto adicional: ${slide.context || ''}
+    Contenido visible en la lámina: ${slide.content.join(', ')}
+    Contexto interno: ${slide.context || ''}
+
+    ROL:
+    Actúa como un estratega de marketing médico senior redactando la sección de "Racional Estratégico" de un informe final.
 
     TAREA:
-    Genera un texto complementario que profundice técnicamente en esta etapa.
-    
-    OBJETIVO:
-    Explicar el valor estratégico y el "por qué" de estos puntos para una marca médica profesional. No saludes ni te despidas.
-    
-    Reglas de estilo:
-    1. Tono: Profesional, corporativo, estratégico y experto.
-    2. Perspectiva: Impersonal (evita "yo", "nosotros", "te explico"). Usa frases como "Esta etapa permite...", "El objetivo es...", "Estratégicamente se busca...".
-    3. Contenido: Expande la información de los bullets, no la repitas. Enfócate en beneficios tangibles (posicionamiento, autoridad, captación).
-    4. Extensión: Entre 50 y 80 palabras. Conciso.
-    5. Formato: Texto plano. Usa negritas (**) para resaltar 1 o 2 conceptos clave de marketing.
+    Genera un párrafo de profundización técnica que complemente los puntos visibles. NO repitas lo que ya dice la lámina. Explica la estrategia subyacente.
+
+    REGLAS DE FORMATO Y TONO:
+    1. Estilo: Redacción técnica, ejecutiva y directa. Estilo "Informe de Consultoría".
+    2. Perspectiva: Totalmente impersonal y objetiva. NUNCA uses "yo", "nosotros", "te recomiendo", "hola", "Cristian".
+    3. Enfoque: Céntrate en el beneficio comercial, la autoridad médica y la conversión de pacientes.
+    4. Estructura: Un solo párrafo sólido o dos breves. Usa **negritas** para resaltar conceptos de alto valor (ej: **retorno de inversión**, **autoridad digital**, **pacientes cualificados**).
+    5. Longitud: Máximo 60-70 palabras.
+
+    Ejemplo de salida deseada:
+    "La consolidación de una **Identidad Visual** coherente no es meramente estética; establece la primera barrera de confianza con el paciente. Al definir pilares claros, se facilita la **captación orgánica** y se diferencia la práctica médica en un mercado saturado."
   `;
 
   try {
@@ -40,9 +43,9 @@ export const generateSlideInsights = async (slide: SlideData): Promise<string> =
       model: 'gemini-2.5-flash',
       contents: prompt,
     });
-    return response.text || "No se pudo generar el análisis.";
+    return response.text || "Análisis estratégico no disponible.";
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "Generando análisis estratégico complementario...";
+    return "Cargando análisis complementario...";
   }
 };
